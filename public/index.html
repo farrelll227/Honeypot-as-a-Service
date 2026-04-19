@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDaaS - Honeypot as a Service</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+    <div class="grid-overlay"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved fa-beat-fade" style="color: #00ff88;"></i>
+                HDaaS <span class="logo-accent">Orchestrator</span>
+            </div>
+            <div class="nav-status">
+                <div class="status-indicator online"></div>
+                <span>System Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-grid">
+        <!-- Control Panel -->
+        <section class="panel control-panel glass-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-server"></i> Deploy Honeypot</h2>
+                <p class="subtitle">Deploy new deception nodes instantly.</p>
+            </div>
+            
+            <form id="deploy-form" class="deploy-form">
+                <div class="form-group">
+                    <label for="honeypot-type">Type of Vulnerability</label>
+                    <select id="honeypot-type" required>
+                        <option value="nginx">Nginx (Web - Port 80)</option>
+                        <option value="cowrie">Cowrie (SSH/Telnet - Port 2222)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="host-port">Exposed Host Port</label>
+                    <input type="number" id="host-port" placeholder="e.g., 8080" required min="1" max="65535">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" id="deploy-btn">
+                    <i class="fa-solid fa-rocket"></i> Launch Honeypot
+                </button>
+            </form>
+        </section>
+
+        <!-- Live Radar Feed -->
+        <section class="panel radar-panel glass-panel">
+            <div class="panel-header radar-header">
+                <h2><i class="fa-solid fa-radar fa-spin-pulse" style="--fa-animation-duration: 3s;"></i> Threat Radar Feed</h2>
+                <span class="badge ws-status" id="ws-badge">
+                    <i class="fa-solid fa-circle-xmark"></i> Connecting...
+                </span>
+            </div>
+            
+            <div class="log-terminal" id="log-terminal">
+                <div class="log-line system-msg">> Initializing connection to HDaaS NATS broker...</div>
+            </div>
+        </section>
+
+        <!-- Active Containers -->
+        <section class="panel containers-panel glass-panel full-width">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-network-wired"></i> Active Deception Nodes</h2>
+                <button class="btn btn-sm btn-outline" id="refresh-nodes">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Container ID</th>
+                            <th>Image / Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nodes-tbody">
+                        <tr>
+                            <td colspan="4" class="text-center loading-row">Fetching nodes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

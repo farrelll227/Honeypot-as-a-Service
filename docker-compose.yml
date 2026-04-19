@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  nats:
+    image: nats:latest
+    networks:
+      - hdaas_network
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3333:3333"
+    volumes:
+      # Mount Docker socket to manage honeypots
+      - //var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NATS_URL=nats://nats:4222
+    networks:
+      - hdaas_network
+    depends_on:
+      - nats
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      - NATS_URL=nats://nats:4222
+    volumes:
+      - ./blocked_ips.log:/app/blocked_ips.log
+    networks:
+      - hdaas_network
+    depends_on:
+      - nats
+
+networks:
+  hdaas_network:
+    driver: bridge
